@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Lecture Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AI Lecture Companion</h1>
+    <p>Tai len bai giang — nhan transcript, tom tat va quiz</p>
+  </header>
+
+  <section id="uploadSection">
+    <div id="dropArea">
+      <p>Chon file audio bai giang</p>
+      <input type="file" id="fileInput" accept=".mp3,.wav,.ogg" style="display:none">
+      <button onclick="document.getElementById('fileInput').click()">
+        Chon file MP3 / WAV
+      </button>
+    </div>
+    <div id="progressArea" style="display:none">
+      <p id="statusText">Dang xu ly...</p>
+      <div class="bar-bg">
+        <div class="bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultSection" style="display:none">
+    <nav class="tabs">
+      <button class="tab active" onclick="showTab('transcript')">Transcript</button>
+      <button class="tab" onclick="showTab('summary')">Tom tat</button>
+      <button class="tab" onclick="showTab('quiz')">Quiz</button>
+    </nav>
+    <div id="transcriptPane"></div>
+    <div id="summaryPane"    style="display:none"></div>
+    <div id="quizPane"       style="display:none"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
